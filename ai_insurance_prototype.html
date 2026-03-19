@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Insurance Prototype</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg,#667eea,#764ba2);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      color: black;
+      padding: 20px;
+      margin: 15px auto;
+      width: 320px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      display: none;
+    }
+    .active { display: block; }
+    button {
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #667eea;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>🚀 AI Insurance Platform</h2>
+
+<div class="card active" id="login">
+  <h3>Login</h3>
+  <button onclick="show('dashboard')">Enter</button>
+</div>
+
+<div class="card" id="dashboard">
+  <h3>Dashboard</h3>
+  <p>Name: Rahul</p>
+  <p>Income: ₹7000/week</p>
+  <p id="risk">Risk Score: 0.5</p>
+  <p id="premium">Premium: ₹27/week</p>
+  <button onclick="calculateRisk()">Run AI Risk</button><br>
+  <button onclick="show('policy')">Buy Policy</button>
+</div>
+
+<div class="card" id="policy">
+  <h3>Policy</h3>
+  <p>✔ Rain</p>
+  <p>✔ Heat</p>
+  <p>✔ Curfew</p>
+  <button onclick="activatePolicy()">Activate</button>
+</div>
+
+<div class="card" id="trigger">
+  <h3>Trigger System</h3>
+  <p id="triggerMsg"></p>
+  <button onclick="show('claim')">Process Claim</button>
+</div>
+
+<div class="card" id="claim">
+  <h3>Claim</h3>
+  <p>Checking Fraud...</p>
+  <p id="fraud"></p>
+  <p id="payout"></p>
+  <button onclick="show('analytics')">View Analytics</button>
+</div>
+
+<div class="card" id="analytics">
+  <h3>Analytics</h3>
+  <p>Income Protected: ₹400</p>
+  <p>Risk Level: Medium</p>
+  <button onclick="show('admin')">Admin Panel</button>
+</div>
+
+<div class="card" id="admin">
+  <h3>Admin Dashboard</h3>
+  <p>Total Users: 120</p>
+  <p>Active Policies: 85</p>
+  <p>Claims: 15</p>
+  <button onclick="show('dashboard')">Back</button>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function calculateRisk(){
+  let risk = Math.random().toFixed(2);
+  let premium = Math.round(20 + (risk * 15));
+  document.getElementById('risk').innerText = "Risk Score: " + risk;
+  document.getElementById('premium').innerText = "Premium: ₹" + premium + "/week";
+}
+
+function activatePolicy(){
+  let triggers = ["Heavy Rain 🌧","Extreme Heat ☀","Curfew 🚫"];
+  let random = triggers[Math.floor(Math.random()*triggers.length)];
+  document.getElementById('triggerMsg').innerText = random + " Detected";
+  show('trigger');
+}
+
+function fraudCheck(){
+  return Math.random() > 0.2 ? "Passed ✅" : "Suspicious ⚠";
+}
+
+document.getElementById('claim').addEventListener('click', function(){
+  document.getElementById('fraud').innerText = "Fraud Check: " + fraudCheck();
+  document.getElementById('payout').innerText = "Payout: ₹400";
+});
+</script>
+
+</body>
+</html>
